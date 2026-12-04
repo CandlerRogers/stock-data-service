@@ -51,5 +51,14 @@ def get_stock_price(ticker):
     except (ValueError, TypeError, AttributeError):
         return jsonify({"error": "Invalid response from PAI server"}), 502
 
+@app.route("/health", methods=["GET"])
+def health():
+    """Report whether the Stock Data Service is running."""
+
+    return jsonify({
+        "service": "stock-data-service",
+        "status": "running"
+    }), 200
+
 if __name__ == "__main__":
     app.run(port=5003, debug =True)
